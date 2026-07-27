@@ -1,0 +1,41 @@
+# AI Agent Platform - Base Configuration
+# Shared across all environments
+
+app:
+  name: ai-agent-platform
+  version: "0.1.0"
+  log_level: INFO
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+
+agent:
+  max_steps: 15
+  timeout_seconds: 300
+  max_replan_attempts: 3
+  completion_threshold: 0.6
+
+knowledge:
+  default_chunk_size: 512
+  default_chunk_overlap: 128
+  max_retrieval_top_k: 10
+  hybrid_dense_weight: 0.6
+  hybrid_sparse_weight: 0.4
+
+memory:
+  max_working_messages: 20
+  max_context_tokens: 6000
+  working_memory_ttl: 1800
+  short_term_memory_ttl: 86400
+
+security:
+  max_input_length: 10000
+  max_output_length: 5000
+  injection_detection: true
+  sensitive_word_filter: true
+
+monitoring:
+  otel_sample_rate: 0.1
+  prometheus_port: 9090

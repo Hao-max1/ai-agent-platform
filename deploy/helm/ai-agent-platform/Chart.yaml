@@ -1,0 +1,14 @@
+apiVersion: v2
+name: ai-agent-platform
+description: Enterprise AI Agent Platform Helm Chart
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - ai
+  - agent
+  - llm
+  - rag
+  - customer-service
+maintainers:
+  - name: AI Platform Team

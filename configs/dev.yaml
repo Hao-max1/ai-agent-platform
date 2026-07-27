@@ -1,0 +1,10 @@
+# Development environment configuration
+app:
+  log_level: DEBUG
+
+server:
+  workers: 1
+  reload: true
+
+agent:
+  timeout_seconds: 600  # More generous for debugging

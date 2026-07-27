@@ -1,0 +1,33 @@
+# AI Agent Platform - Celery Worker
+FROM python:3.11-slim-bookworm
+
+LABEL org.opencontainers.image.title="AI Agent Platform Worker"
+LABEL org.opencontainers.image.description="Celery Worker for async task processing"
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create app user
+RUN groupadd -r agent && useradd -r -g agent agent
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY pyproject.toml .
+RUN pip install --no-cache-dir -e "."
+
+COPY src/ src/
+COPY configs/ configs/
+
+RUN mkdir -p /app/logs && chown -R agent:agent /app
+
+USER agent
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD celery -A src.common.celery_app inspect ping -d celery@$HOSTNAME || exit 1
+
+CMD ["celery", "-A", "src.common.celery_app", "worker", \
+     "--loglevel=info", "--concurrency=4", "--max-tasks-per-child=100"]

@@ -1,0 +1,1 @@
+"""output_guard module."""

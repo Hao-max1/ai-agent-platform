@@ -1,0 +1,48 @@
+# Helm values for AI Agent Platform
+
+replicaCount: 3
+
+image:
+  repository: ai-agent-platform
+  pullPolicy: IfNotPresent
+  tag: "0.1.0"
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  requests:
+    memory: "512Mi"
+    cpu: "500m"
+  limits:
+    memory: "2Gi"
+    cpu: "2000m"
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: ai-agent.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+
+postgresql:
+  enabled: false  # Use external PostgreSQL
+
+redis:
+  enabled: false  # Use external Redis
+
+milvus:
+  enabled: false  # Use external Milvus
+
+config:
+  appEnv: prod
+  logLevel: INFO
